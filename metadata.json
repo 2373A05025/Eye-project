@@ -1,0 +1,6 @@
+{
+  "name": "EyeGuard AI: Smart Digital Eye Care Assistant",
+  "description": "Comprehensive eye wellness and screen habits monitoring application with real-time distance detection, blink rate analysis, 20-20-20 break timer, and interactive eye exercises.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

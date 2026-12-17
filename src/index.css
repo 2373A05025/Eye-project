@@ -1,0 +1,292 @@
+@import "tailwindcss";
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: #020617;
+    color-scheme: dark;
+    width: 100%;
+    max-width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: #020617;
+    color: #f8fafc;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    width: 100%;
+    max-width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background-color: #020617;
+    overflow-x: hidden;
+  }
+}
+
+.font-brand {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+}
+
+/* Themes */
+.theme-aurora {
+  background: linear-gradient(135deg, #090d16 0%, #051a14 50%, #0d121f 100%) !important;
+}
+
+.theme-ocean {
+  background: linear-gradient(135deg, #061121 0%, #041c2c 50%, #091325 100%) !important;
+}
+
+.theme-sunset {
+  background: linear-gradient(135deg, #180d16 0%, #1c0e0e 50%, #0f121d 100%) !important;
+}
+
+/* ==========================================================
+   PREMIUM MICRO-INTERACTION & ANIMATION SYSTEM
+   ========================================================== */
+
+/* 1. Subtle Card Hover Lift & Ambient Glow */
+.card-lift {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s ease,
+              border-color 0.25s ease;
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-lift:hover {
+    transform: translateY(-2.5px);
+    box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.5), 0 0 20px -2px rgba(16, 185, 129, 0.08);
+  }
+}
+
+/* 2. Soft Breathing Glow for Score & AI Elements */
+@keyframes breathe {
+  0%, 100% {
+    box-shadow: 0 0 15px 0 rgba(16, 185, 129, 0.12);
+    border-color: rgba(16, 185, 129, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 28px 4px rgba(16, 185, 129, 0.22);
+    border-color: rgba(16, 185, 129, 0.45);
+  }
+}
+
+.animate-breathe {
+  animation: breathe 3.5s ease-in-out infinite;
+}
+
+/* 3. Subtle Futuristic Scanning Line for Live EyeGuard */
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.8;
+  }
+  80% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(1000%);
+    opacity: 0;
+  }
+}
+
+.scanline-beam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.35), transparent);
+  animation: scanline 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* 4. Staggered Page Load Fade & Slide Entrance */
+@keyframes enterSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-enter {
+  animation: enterSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.delay-0 { animation-delay: 0ms; }
+.delay-1 { animation-delay: 60ms; }
+.delay-2 { animation-delay: 120ms; }
+.delay-3 { animation-delay: 180ms; }
+.delay-4 { animation-delay: 240ms; }
+.delay-5 { animation-delay: 300ms; }
+
+/* 5. Smooth Path Drawing for Wave Analytics */
+@keyframes drawPath {
+  from {
+    stroke-dashoffset: 1200;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-draw-path {
+  stroke-dasharray: 1200;
+  animation: drawPath 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 6. Global Neon-Green Button Hover & Click Animation System */
+@layer base {
+  :where(button, [role="button"]):not(:disabled):not([aria-disabled="true"]) {
+    transition: box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+                filter 0.24s ease,
+                transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    :where(button, [role="button"]):not(:disabled):not([aria-disabled="true"]):hover {
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.36), 0 0 26px rgba(52, 211, 153, 0.18), 0 4px 14px rgba(16, 185, 129, 0.2);
+      filter: brightness(1.08);
+    }
+  }
+
+  :where(button, [role="button"]):not(:disabled):not([aria-disabled="true"]):focus-visible {
+    outline: 2px solid rgba(52, 211, 153, 0.75);
+    outline-offset: 2px;
+    box-shadow: 0 0 14px rgba(16, 185, 129, 0.42);
+  }
+
+  :where(button, [role="button"]):not(:disabled):not([aria-disabled="true"]):active {
+    transform: scale(0.97);
+  }
+}
+
+@keyframes eyeguardBtnClickPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65), 0 0 14px rgba(16, 185, 129, 0.4);
+    filter: brightness(1.16);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(52, 211, 153, 0), 0 0 22px rgba(52, 211, 153, 0.45);
+    filter: brightness(1.12);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
+    filter: brightness(1);
+  }
+}
+
+.is-btn-pulsing {
+  animation: eyeguardBtnClickPulse 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Sign In Button Special Click Animation: Bright Neon-Green Light Pulse + Quick Blink + Expanding Circular Glow */
+@keyframes eyeguardSignInBlinkPulse {
+  0% {
+    box-shadow: 0 0 8px rgba(52, 211, 153, 0.8), 0 0 24px rgba(16, 185, 129, 0.65);
+    filter: brightness(1.25);
+  }
+  22% {
+    box-shadow: 0 0 2px rgba(52, 211, 153, 0.35), 0 0 10px rgba(16, 185, 129, 0.3);
+    filter: brightness(1.02);
+  }
+  45% {
+    box-shadow: 0 0 18px rgba(110, 231, 183, 0.95), 0 0 38px rgba(16, 185, 129, 0.8);
+    filter: brightness(1.3);
+  }
+  75% {
+    box-shadow: 0 0 12px rgba(52, 211, 153, 0.55), 0 0 24px rgba(16, 185, 129, 0.4);
+    filter: brightness(1.12);
+  }
+  100% {
+    box-shadow: 0 0 0 rgba(16, 185, 129, 0);
+    filter: brightness(1);
+  }
+}
+
+@keyframes eyeguardSignInRingExpand {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.15);
+  }
+  60% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.4);
+  }
+}
+
+.eyeguard-signin-btn::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 140px;
+  height: 140px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(167, 243, 208, 0.85) 0%, rgba(52, 211, 153, 0.45) 45%, rgba(16, 185, 129, 0) 72%);
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.eyeguard-signin-btn.is-signin-pulsing {
+  animation: eyeguardSignInBlinkPulse 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.eyeguard-signin-btn.is-signin-pulsing::after {
+  animation: eyeguardSignInRingExpand 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 7. Respect Prefers Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .card-lift:hover {
+    transform: none !important;
+  }
+  .scanline-beam {
+    display: none !important;
+  }
+  .is-btn-pulsing,
+  .eyeguard-signin-btn.is-signin-pulsing,
+  .eyeguard-signin-btn.is-signin-pulsing::after {
+    animation: none !important;
+  }
+  :where(button, [role="button"]):active {
+    transform: none !important;
+  }
+}
